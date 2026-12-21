@@ -40,6 +40,8 @@ li{background:var(--card);border:1px solid var(--line);border-left:10px solid #4
 li:nth-child(3n+2){border-left-color:#e2663b}
 li:nth-child(3n){border-left-color:#1f9d7a}
 li b::before{content:"📘 "}
+dialog{max-width:min(92vw,380px);border:2px solid var(--mark);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+dialog .btn{display:inline-block}
 </style>
 </head>
 <body>
@@ -48,6 +50,7 @@ li b::before{content:"📘 "}
 <p>Video lectures and study PDFs for IGNOU students. Search your course code and start studying.</p>
 <a class="btn video" href="https://youtube.com/@nagrik_news" target="_blank" rel="noopener">Visit YouTube channel</a>
 <a class="btn" href="https://t.me/concepttutor" target="_blank" rel="noopener">Join Telegram</a>
+<button onclick="pay()">Pay online</button>
 </div><svg viewBox="0 0 260 210" role="img" aria-label="Books, graduation cap and video lesson">
 <circle cx="130" cy="105" r="100" fill="#2b3a80"/>
 <rect x="55" y="45" width="150" height="95" rx="8" fill="#fff"/>
@@ -65,13 +68,21 @@ li b::before{content:"📘 "}
 <nav id="tabs"></nav>
 <ul id="list"></ul>
 </main>
-<footer>🎓 Concept Tutor is an independent study resource and is not affiliated with IGNOU.</footer>
+<footer>🎓 Concept Tutor is an independent study resource and is not affiliated with IGNOU. <p><a href="https://github.com/concepttutor/ignoucourses/upload/main/pdfs" target="_blank" rel="noopener">Owner: upload PDF</a></p></footer>
+
+<dialog id="pay"></dialog>
 
 <script>
 /* ===== EDIT ONLY THIS PART =====
 One line per course:  Programme | Code | Name | Video link | PDF link
 - Video link empty: the button searches your channel for the course code.
 - PDF link empty: the button shows "PDF coming soon". A dash (-) hides it.            */
+/* PAYMENT SETTINGS: fill between the quotes */
+const UPI_ID = "";   // your UPI ID, e.g. name@bank
+const PAY_LINK = ""; // optional payment page link (https://...)
+const CONTACT = "";  // link where buyers send proof, e.g. https://t.me/yourusername
+/* For a paid PDF, write the price in the PDF column, e.g. Rs49 */
+
 const COURSES = `
 MMPB|MMPB|Full video playlist|https://youtube.com/playlist?list=PLS5e1dRjiobQ|-
 MMPM|MMPM|Full video playlist|https://youtube.com/playlist?list=PLQm135-bjPQU|-
@@ -122,6 +133,31 @@ let tab = "All";
 const $ = id => document.getElementById(id);
 function el(tag, text, cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function link(text, url, cls){const a=el("a",text,"btn "+cls);a.href=url;a.target="_blank";a.rel="noopener";return a}
+let files = {};
+const key = t => t.toUpperCase().replace(/\.PDF$|[\s_-]/g,"");
+function pdfButton(code,pdf){
+  const price=/^(rs\.?|₹)\s*(\d+)$/i.exec(pdf);
+  if(price){const b=el("button","Buy PDF ₹"+price[2]);b.onclick=()=>pay(code,price[2]);return b}
+  const url=pdf||files[key(code)];
+  return url?link("Get PDF",url,""):el("span","PDF coming soon","btn off");
+}
+function pay(code,amount){
+  const items=[el("h2",code?code+" PDF: ₹"+amount:"Pay Concept Tutor")];
+  if(UPI_ID){
+    const a=el("a","Pay with a UPI app","btn video");
+    a.href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn=Concept%20Tutor&cu=INR"+(amount?"&am="+amount+"&tn="+code:"");
+    items.push(el("p","UPI ID: "+UPI_ID),a);
+  }
+  if(PAY_LINK)items.push(link("Open payment page",PAY_LINK,"video"));
+  if(!UPI_ID&&!PAY_LINK)items.push(el("p","Payments are not set up yet."));
+  else if(CONTACT)items.push(el("p","After paying, send your payment screenshot and course code to get the PDF."),link("Send screenshot",CONTACT,""));
+  const close=el("button","Close");close.onclick=()=>$("pay").close();
+  $("pay").replaceChildren(...items,el("p",""),close);$("pay").showModal();
+}
+fetch("https://api.github.com/repos/concepttutor/ignoucourses/contents/pdfs")
+  .then(r=>r.ok?r.json():[])
+  .then(list=>{list.forEach(f=>files[key(f.name)]="pdfs/"+encodeURIComponent(f.name));show()})
+  .catch(()=>{});
 function show(){
   const q=$("q").value.toLowerCase().replace(/[\s-]/g,"");
   const hits=rows.filter(r=>(tab=="All"||r[0]==tab)&&(r[1]+r[2]).toLowerCase().replace(/[\s-]/g,"").includes(q));
@@ -129,7 +165,7 @@ function show(){
     const li=el("li",""), info=el("div",""), act=el("div","","act");
     info.append(el("b",code),el("span",name+" "),el("small","("+p+")"));
     act.append(link("Watch videos",video||"https://www.youtube.com/@nagrik_news/search?query="+code,"video"),
-      ...(pdf=="-"?[]:[pdf?link("Get PDF",pdf,""):el("span","PDF coming soon","btn off")]));
+      ...(pdf=="-"?[]:[pdfButton(code,pdf)]));
     li.append(info,act);return li;
   }));
   if(!hits.length)$("list").append(el("li","No course found. Check the code, or ask for it on Telegram."));
