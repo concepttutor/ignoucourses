@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Tutor | IGNOU video lectures and study PDFs</title>
+<meta name="description" content="Find IGNOU video lectures and study PDFs by course code.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fc;--card:#fff;--ink:#17204d;--soft:#566089;--line:#d9ddee;--mark:#ffc933}
+@media(prefers-color-scheme:dark){:root{--bg:#121735;--card:#1b2147;--ink:#eef0fb;--soft:#aab1d6;--line:#313965}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+main,header div,footer{max-width:760px;margin:auto;padding:20px}
+header{background:#17204d;color:#fff;padding:24px 0}
+h1{font:700 clamp(2.4rem,9vw,4rem)/1 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
+h1 span{background:linear-gradient(transparent 72%,#ffc93399 72%)}
+a{color:inherit}
+input{width:100%;padding:14px;font:inherit;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button,.btn{font:600 .95rem "Source Sans 3",sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+button[aria-pressed=true],.video{background:var(--mark);border-color:var(--mark);color:#17204d}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+li b{display:block;font-size:1.15rem}
+li small{color:var(--soft)}
+.act{display:flex;gap:8px}
+.off{color:var(--soft);border-style:dashed;cursor:default}
+footer{color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div>
+<h1><span>Concept Tutor</span></h1>
+<p>Video lectures and study PDFs for IGNOU students. Search your course code and start studying.</p>
+<a class="btn video" href="https://youtube.com/@nagrik_news" target="_blank" rel="noopener">Visit YouTube channel</a>
+<a class="btn" href="https://t.me/concepttutor" target="_blank" rel="noopener">Join Telegram</a>
+</div></header>
+<main>
+<input id="q" type="search" placeholder="Search course code or name, e.g. MMPC-012" aria-label="Search courses">
+<nav id="tabs"></nav>
+<ul id="list"></ul>
+</main>
+<footer>Concept Tutor is an independent study resource and is not affiliated with IGNOU.</footer>
+
+<script>
+/* ===== EDIT ONLY THIS PART =====
+One line per course:  Programme | Code | Name | Video link | PDF link
+- Video link empty: the button searches your channel for the course code.
+- PDF link empty: the button shows "PDF coming soon". A dash (-) hides it.            */
+const COURSES = `
+MBA|MMPC-001|Management Functions and Organisational Processes||
+MBA|MMPC-002|Human Resource Management||
+MBA|MMPC-003|Business Environment||
+MBA|MMPC-004|Accounting for Managers||
+MBA|MMPC-005|Quantitative Analysis for Managerial Applications||
+MBA|MMPC-006|Marketing Management||
+MBA|MMPC-007|Business Communication||
+MBA|MMPC-008|Information Systems for Managers||
+MBA|MMPC-009|Management of Machines and Materials||
+MBA|MMPC-010|Managerial Economics||
+MBA|MMPC-011|Social Processes and Behavioural Issues||
+MBA|MMPC-012|Strategic Management||
+MBA|MMPC-013|Business Laws||
+MBA|MMPC-014|Financial Management||
+MBA|MMPC-015|Research Methodology for Management Decisions||
+MBA|MMPC-016|International Business Management||
+MBA|MMPC-017|Advanced Strategic Management||
+MBA|MMPC-018|Entrepreneurship||
+MBA|MMPC-019|Total Quality Management||
+MBA|MMPM-001|Consumer Behaviour||
+MBA|MMPF-011|Management of Insurance Services||
+Fashion Design and Retail|BFD-076|Textile and Fashion Retailing||
+M.Com|MCO-001|Organisation Theory and Behaviour||
+M.Com|MCO-005|Accounting for Managerial Decisions||
+M.Com|MCO-007|Financial Management||
+M.Com|MCO-015|India’s Foreign Trade and Investment||
+M.Com|MCO-021|Managerial Economics||
+M.Com|MCO-022|Quantitative Analysis and Managerial Applications||
+M.Com|MCO-023|Strategic Management||
+M.Com|MCO-024|Business Ethics and CSR||
+News Analysis|Latest news|News analysis videos|https://www.youtube.com/@nagrik_news/videos|-
+`;
+/* ===== STOP EDITING ===== */
+
+const rows = COURSES.trim().split("\n").map(l => l.split("|").map(s => s.trim()));
+let tab = "All";
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function link(text, url, cls){const a=el("a",text,"btn "+cls);a.href=url;a.target="_blank";a.rel="noopener";return a}
+function show(){
+  const q=$("q").value.toLowerCase().replace(/[\s-]/g,"");
+  const hits=rows.filter(r=>(tab=="All"||r[0]==tab)&&(r[1]+r[2]).toLowerCase().replace(/[\s-]/g,"").includes(q));
+  $("list").replaceChildren(...hits.map(([p,code,name,video,pdf])=>{
+    const li=el("li",""), info=el("div",""), act=el("div","","act");
+    info.append(el("b",code),el("span",name+" "),el("small","("+p+")"));
+    act.append(link("Watch videos",video||"https://www.youtube.com/@nagrik_news/search?query="+code,"video"),
+      ...(pdf=="-"?[]:[pdf?link("Get PDF",pdf,""):el("span","PDF coming soon","btn off")]));
+    li.append(info,act);return li;
+  }));
+  if(!hits.length)$("list").append(el("li","No course found. Check the code, or ask for it on Telegram."));
+}
+["All",...new Set(rows.map(r=>r[0]))].forEach(name=>{
+  const b=el("button",name);b.setAttribute("aria-pressed",name==tab);
+  b.onclick=()=>{tab=name;[...$("tabs").children].forEach(c=>c.setAttribute("aria-pressed",c==b));show()};
+  $("tabs").append(b);
+});
+$("q").oninput=show;
+show();
+</script>
+</body>
+</html>
