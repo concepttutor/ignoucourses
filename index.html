@@ -27,21 +27,45 @@ li small{color:var(--soft)}
 .act{display:flex;gap:8px}
 .off{color:var(--soft);border-style:dashed;cursor:default}
 footer{color:var(--soft);font-size:.9rem}
+
+header{background:#17204d radial-gradient(#ffffff22 1.5px,transparent 1.5px) 0 0/22px 22px}
+header div.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.hero .txt{flex:1 1 340px;padding:0;margin:0}
+.hero svg{flex:0 1 260px;max-width:100%}
+.steps{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.steps p{flex:1 1 180px;margin:0;padding:14px;text-align:center;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mark);border-radius:10px}
+.steps i{display:block;font-size:2rem;font-style:normal}
+ul{display:grid;gap:12px}
+li{background:var(--card);border:1px solid var(--line);border-left:10px solid #4c63d2;border-radius:4px 12px 12px 4px;padding:16px}
+li:nth-child(3n+2){border-left-color:#e2663b}
+li:nth-child(3n){border-left-color:#1f9d7a}
+li b::before{content:"📘 "}
 </style>
 </head>
 <body>
-<header><div>
+<header><div class="hero"><div class="txt">
 <h1><span>Concept Tutor</span></h1>
 <p>Video lectures and study PDFs for IGNOU students. Search your course code and start studying.</p>
 <a class="btn video" href="https://youtube.com/@nagrik_news" target="_blank" rel="noopener">Visit YouTube channel</a>
 <a class="btn" href="https://t.me/concepttutor" target="_blank" rel="noopener">Join Telegram</a>
-</div></header>
+</div><svg viewBox="0 0 260 210" role="img" aria-label="Books, graduation cap and video lesson">
+<circle cx="130" cy="105" r="100" fill="#2b3a80"/>
+<rect x="55" y="45" width="150" height="95" rx="8" fill="#fff"/>
+<path d="M115 70v45l38-22z" fill="#e2663b"/>
+<rect x="45" y="142" width="170" height="18" rx="4" fill="#ffc933"/>
+<rect x="60" y="162" width="150" height="18" rx="4" fill="#1f9d7a"/>
+<rect x="40" y="182" width="165" height="18" rx="4" fill="#e2663b"/>
+<path d="M200 18l52 20-52 20-52-20z" fill="#ffc933"/>
+<path d="M175 50v18q25 14 50 0V50l-25 10z" fill="#e0a800"/>
+<path d="M252 38v34" stroke="#ffc933" stroke-width="4"/>
+</svg></div></header>
 <main>
+<section class="steps"><p><i aria-hidden="true">🔎</i>Find your course</p><p><i aria-hidden="true">🎬</i>Watch video lectures</p><p><i aria-hidden="true">📝</i>Revise with PDFs</p></section>
 <input id="q" type="search" placeholder="Search course code or name, e.g. MMPC-012" aria-label="Search courses">
 <nav id="tabs"></nav>
 <ul id="list"></ul>
 </main>
-<footer>Concept Tutor is an independent study resource and is not affiliated with IGNOU.</footer>
+<footer>🎓 Concept Tutor is an independent study resource and is not affiliated with IGNOU.</footer>
 
 <script>
 /* ===== EDIT ONLY THIS PART =====
