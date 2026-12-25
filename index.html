@@ -3,180 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concept Tutor | IGNOU video lectures and study PDFs</title>
-<meta name="description" content="Find IGNOU video lectures and study PDFs by course code.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Concept Tutor | IGNOU Video Lectures, PDF Notes and eBooks</title>
+<meta name="description" content="IGNOU video lectures, revision PDF notes and eBooks by course code.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f7f8fc;--card:#fff;--ink:#17204d;--soft:#566089;--line:#d9ddee;--mark:#ffc933}
-@media(prefers-color-scheme:dark){:root{--bg:#121735;--card:#1b2147;--ink:#eef0fb;--soft:#aab1d6;--line:#313965}}
+:root{color-scheme:light dark;--bg:#f3f5fb;--card:#fff;--ink:#17204d;--soft:#566089;--line:#dfe3f2;--mark:#ffc933;--blue:#3a52d0}
+@media(prefers-color-scheme:dark){:root{--bg:#10142e;--card:#1a2046;--ink:#eef0fb;--soft:#aab1d6;--line:#303864;--blue:#8fa0ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
-main,header div,footer{max-width:760px;margin:auto;padding:20px}
-header{background:#17204d;color:#fff;padding:24px 0}
-h1{font:700 clamp(2.4rem,9vw,4rem)/1 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
-h1 span{background:linear-gradient(transparent 72%,#ffc93399 72%)}
 a{color:inherit}
-input{width:100%;padding:14px;font:inherit;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-button,.btn{font:600 .95rem "Source Sans 3",sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-button[aria-pressed=true],.video{background:var(--mark);border-color:var(--mark);color:#17204d}
-ul{list-style:none;padding:0;margin:0}
-li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
-li b{display:block;font-size:1.15rem}
-li small{color:var(--soft)}
-.act{display:flex;gap:8px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;flex-wrap:wrap}
+.brand{font:700 1.4rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+.brand span{background:linear-gradient(transparent 70%,#ffc93399 70%)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 .95rem "Source Sans 3",sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-block}
+.go{background:var(--mark);border-color:var(--mark);color:#17204d}
+.hero{background:#17204d radial-gradient(#ffffff22 1.5px,transparent 1.5px) 0 0/22px 22px;color:#fff;padding:34px 0 64px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:center}
+.hero .txt{flex:1 1 340px}
+.hero h1{font:700 clamp(2rem,7vw,3.2rem)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.hero h1 span{background:linear-gradient(transparent 70%,#ffc93399 70%)}
+.hero svg{flex:0 1 250px;max-width:100%}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stats b{background:#ffffff1f;padding:6px 12px;border-radius:99px;font-size:.95rem}
+.panel{margin-top:-40px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);padding:8px;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px #17204d22}
+.tabs button{font-size:1.1rem;padding:14px;border:0;background:none}
+.tabs button[aria-selected=true]{background:var(--mark);color:#17204d}
+input{width:100%;margin:14px 0 4px;padding:14px;font:inherit;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px}
+.chips button{white-space:nowrap;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding:0;margin:0 0 30px;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card:nth-child(3n+2){border-top-color:#e2663b}.card:nth-child(3n){border-top-color:#1f9d7a}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.card h3{margin:0;font:700 1.25rem "Bricolage Grotesque",sans-serif}
+.card p{margin:0;color:var(--soft);flex:1}
+.act{display:flex;gap:8px;flex-wrap:wrap}
 .off{color:var(--soft);border-style:dashed;cursor:default}
-footer{color:var(--soft);font-size:.9rem}
-
-header{background:#17204d radial-gradient(#ffffff22 1.5px,transparent 1.5px) 0 0/22px 22px}
-header div.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
-.hero .txt{flex:1 1 340px;padding:0;margin:0}
-.hero svg{flex:0 1 260px;max-width:100%}
-.steps{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.steps p{flex:1 1 180px;margin:0;padding:14px;text-align:center;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mark);border-radius:10px}
-.steps i{display:block;font-size:2rem;font-style:normal}
-ul{display:grid;gap:12px}
-li{background:var(--card);border:1px solid var(--line);border-left:10px solid #4c63d2;border-radius:4px 12px 12px 4px;padding:16px}
-li:nth-child(3n+2){border-left-color:#e2663b}
-li:nth-child(3n){border-left-color:#1f9d7a}
-li b::before{content:"📘 "}
 dialog{max-width:min(92vw,380px);border:2px solid var(--mark);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
-dialog .btn{display:inline-block}
+footer{background:#17204d;color:#c9cffa;padding:24px 0;font-size:.92rem;text-align:center}
+footer a{color:#ffc933}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:10px auto 34px;text-align:center}.qrs img{width:200px;max-width:100%;margin:auto;border-radius:10px}
 </style>
 </head>
 <body>
-<header><div class="hero"><div class="txt">
-<h1><span>Concept Tutor</span></h1>
-<p>Video lectures and study PDFs for IGNOU students. Search your course code and start studying.</p>
-<a class="btn video" href="https://youtube.com/@nagrik_news" target="_blank" rel="noopener">Visit YouTube channel</a>
-<a class="btn" href="https://t.me/concepttutor" target="_blank" rel="noopener">Join Telegram</a>
-<button onclick="pay()">Pay online</button>
-</div><svg viewBox="0 0 260 210" role="img" aria-label="Books, graduation cap and video lesson">
-<circle cx="130" cy="105" r="100" fill="#2b3a80"/>
-<rect x="55" y="45" width="150" height="95" rx="8" fill="#fff"/>
-<path d="M115 70v45l38-22z" fill="#e2663b"/>
-<rect x="45" y="142" width="170" height="18" rx="4" fill="#ffc933"/>
-<rect x="60" y="162" width="150" height="18" rx="4" fill="#1f9d7a"/>
-<rect x="40" y="182" width="165" height="18" rx="4" fill="#e2663b"/>
-<path d="M200 18l52 20-52 20-52-20z" fill="#ffc933"/>
-<path d="M175 50v18q25 14 50 0V50l-25 10z" fill="#e0a800"/>
-<path d="M252 38v34" stroke="#ffc933" stroke-width="4"/>
-</svg></div></header>
-<main>
-<section class="steps"><p><i aria-hidden="true">🔎</i>Find your course</p><p><i aria-hidden="true">🎬</i>Watch video lectures</p><p><i aria-hidden="true">📝</i>Revise with PDFs</p></section>
-<input id="q" type="search" placeholder="Search course code or name, e.g. MMPC-012" aria-label="Search courses">
-<nav id="tabs"></nav>
-<ul id="list"></ul>
-</main>
-<footer>🎓 Concept Tutor is an independent study resource and is not affiliated with IGNOU. <p><a href="https://github.com/concepttutor/ignoucourses/upload/main/pdfs" target="_blank" rel="noopener">Owner: upload PDF</a></p></footer>
+<div class="top"><div class="wrap">
+<a class="brand" href="#"><span>Concept Tutor</span></a>
+<div class="links">
+<a class="btn" href="https://youtube.com/@nagrik_news" target="_blank" rel="noopener">YouTube</a>
+<a class="btn" href="https://t.me/concepttutor" target="_blank" rel="noopener">Telegram</a>
+<button class="go" onclick="pay()">Pay online</button>
+</div></div></div>
 
+<section class="hero"><div class="wrap">
+<div class="txt">
+<h1>Learn IGNOU the <span>easy way</span></h1>
+<p>Video lectures, revision PDF notes and eBooks, sorted by course code.</p>
+<div class="stats" id="stats"></div>
+</div>
+<svg viewBox="0 0 260 210" role="img" aria-label="Books, graduation cap and video lesson">
+<circle cx="130" cy="105" r="100" fill="#2b3a80"/><rect x="55" y="45" width="150" height="95" rx="8" fill="#fff"/><path d="M115 70v45l38-22z" fill="#e2663b"/>
+<rect x="45" y="142" width="170" height="18" rx="4" fill="#ffc933"/><rect x="60" y="162" width="150" height="18" rx="4" fill="#1f9d7a"/><rect x="40" y="182" width="165" height="18" rx="4" fill="#e2663b"/>
+<path d="M200 18l52 20-52 20-52-20z" fill="#ffc933"/><path d="M175 50v18q25 14 50 0V50l-25 10z" fill="#e0a800"/><path d="M252 38v34" stroke="#ffc933" stroke-width="4"/>
+</svg>
+</div></section>
+
+<main class="wrap panel">
+<div class="tabs" role="tablist">
+<button role="tab" id="t-videos" onclick="setTab('videos')">🎬 Video Lectures</button>
+<button role="tab" id="t-pdf" onclick="setTab('pdf')">📚 PDF Notes / eBooks</button>
+</div>
+<input id="q" type="search" placeholder="Search course code or name, e.g. MMPC-012" aria-label="Search courses">
+<div class="chips" id="chips"></div>
+<ul class="grid" id="list"></ul>
+</main>
+
+<section class="wrap qrs">
+<div class="card"><img src="yt-qr.jpg" alt="QR code for MBA and M.Com video lectures"><h3>Scan for video lectures</h3><p>IGNOU MBA and M.Com on YouTube</p></div>
+<div class="card"><img src="tg-qr.png" alt="QR code for Telegram @concepttutor"><h3>Join on Telegram</h3><p>@concepttutor for updates and notes</p></div>
+</section>
+
+<footer><div class="wrap">
+<p>Concept Tutor is an independent study resource and is not affiliated with IGNOU.</p>
+<p><a href="admin.html">Owner login</a></p>
+</div></footer>
 <dialog id="pay"></dialog>
 
 <script>
-/* ===== EDIT ONLY THIS PART =====
-One line per course:  Programme | Code | Name | Video link | PDF link
-- Video link empty: the button searches your channel for the course code.
-- PDF link empty: the button shows "PDF coming soon". A dash (-) hides it.            */
-/* PAYMENT SETTINGS: fill between the quotes */
-const UPI_ID = "";   // your UPI ID, e.g. name@bank
-const PAY_LINK = ""; // optional payment page link (https://...)
-const CONTACT = "";  // link where buyers send proof, e.g. https://t.me/yourusername
-/* For a paid PDF, write the price in the PDF column, e.g. Rs49 */
+let UPI_ID="",PAY_LINK="",CONTACT="",rows=[];
 
-const COURSES = `
-MMPB|MMPB|Full video playlist|https://youtube.com/playlist?list=PLS5e1dRjiobQ|-
-MMPM|MMPM|Full video playlist|https://youtube.com/playlist?list=PLQm135-bjPQU|-
-MMPM|MMPM-001|Consumer Behaviour|https://youtube.com/playlist?list=PLQm135-bjPQU|
-MMPH|MMPH|Full video playlist|https://youtube.com/playlist?list=PLX3_NxcHEHXQ|-
-MMPO|MMPO|Full video playlist|https://youtube.com/playlist?list=PLKvVaqPnn-tE|-
-MMPF|MMPF|Full video playlist|https://youtube.com/playlist?list=PLGp2ZK4yNEFY|-
-MMPF|MMPF-011|Management of Insurance Services|https://youtube.com/playlist?list=PLGp2ZK4yNEFY|
-MMPC-015 to 020|MMPC-015 to 020|Full video playlist|https://youtube.com/playlist?list=PLaBzNKqFFlu8|-
-MMPC-015 to 020|MMPC-015|Research Methodology for Management Decisions|https://youtube.com/playlist?list=PLaBzNKqFFlu8|
-MMPC-015 to 020|MMPC-016|International Business Management|https://youtube.com/playlist?list=PLaBzNKqFFlu8|
-MMPC-015 to 020|MMPC-017|Advanced Strategic Management|https://youtube.com/playlist?list=PLaBzNKqFFlu8|
-MMPC-015 to 020|MMPC-018|Entrepreneurship|https://youtube.com/playlist?list=PLaBzNKqFFlu8|
-MMPC-015 to 020|MMPC-019|Total Quality Management|https://youtube.com/playlist?list=PLaBzNKqFFlu8|
-MBA SEM-2|MBA SEM-2|Full video playlist|https://youtube.com/playlist?list=PLLUI7GGSyGxg|-
-MBA SEM-1|MBA SEM-1|Full video playlist|https://youtube.com/playlist?list=PLdn07jYxYTuY|-
-MBA Assignments|MBA Assignments|Full video playlist|https://youtube.com/playlist?list=PLDY1md8dhIGk|-
-Class 8 Science|Class 8 Science|Full video playlist|https://youtube.com/playlist?list=PLhZPf3FslGrBF_abd98PlAiKAHjKrSqB3|-
-MBA MMPC-001 to 014|MMPC-001|Management Functions and Organisational Processes||
-MBA MMPC-001 to 014|MMPC-002|Human Resource Management||
-MBA MMPC-001 to 014|MMPC-003|Business Environment||
-MBA MMPC-001 to 014|MMPC-004|Accounting for Managers||
-MBA MMPC-001 to 014|MMPC-005|Quantitative Analysis for Managerial Applications||
-MBA MMPC-001 to 014|MMPC-006|Marketing Management||
-MBA MMPC-001 to 014|MMPC-007|Business Communication||
-MBA MMPC-001 to 014|MMPC-008|Information Systems for Managers||
-MBA MMPC-001 to 014|MMPC-009|Management of Machines and Materials||
-MBA MMPC-001 to 014|MMPC-010|Managerial Economics||
-MBA MMPC-001 to 014|MMPC-011|Social Processes and Behavioural Issues||
-MBA MMPC-001 to 014|MMPC-012|Strategic Management||
-MBA MMPC-001 to 014|MMPC-013|Business Laws||
-MBA MMPC-001 to 014|MMPC-014|Financial Management||
-Fashion Design and Retail|BFD-076|Textile and Fashion Retailing||
-M.Com|MCO-001|Organisation Theory and Behaviour||
-M.Com|MCO-005|Accounting for Managerial Decisions||
-M.Com|MCO-007|Financial Management||
-M.Com|MCO-015|India’s Foreign Trade and Investment||
-M.Com|MCO-021|Managerial Economics||
-M.Com|MCO-022|Quantitative Analysis and Managerial Applications||
-M.Com|MCO-023|Strategic Management||
-M.Com|MCO-024|Business Ethics and CSR||
-News Analysis|Latest news|News analysis videos|https://www.youtube.com/@nagrik_news/videos|-
-`;
-/* ===== STOP EDITING ===== */
-
-const rows = COURSES.trim().split("\n").map(l => l.split("|").map(s => s.trim()));
-let tab = "All";
+const parse = t => t.trim().split("\n").map(l => { const p=l.split("|").map(x=>x.trim()); while(p.length<6)p.push(""); return p });
+let tab = location.hash=="#pdf"?"pdf":"videos", prog = "All", files = {};
 const $ = id => document.getElementById(id);
+const key = t => t.toUpperCase().replace(/\.PDF$|[\s_-]/g,"");
 function el(tag, text, cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function link(text, url, cls){const a=el("a",text,"btn "+cls);a.href=url;a.target="_blank";a.rel="noopener";return a}
-let files = {};
-const key = t => t.toUpperCase().replace(/\.PDF$|[\s_-]/g,"");
 function pdfButton(code,pdf){
   const price=/^(rs\.?|₹)\s*(\d+)$/i.exec(pdf);
-  if(price){const b=el("button","Buy PDF ₹"+price[2]);b.onclick=()=>pay(code,price[2]);return b}
+  if(price){const b=el("button","Buy PDF ₹"+price[2],"go");b.onclick=()=>pay(code,price[2]);return b}
   const url=pdf||files[key(code)];
-  return url?link("Get PDF",url,""):el("span","PDF coming soon","btn off");
+  return url?link("Get PDF",url,"go"):el("span","PDF coming soon","btn off");
 }
 function pay(code,amount){
   const items=[el("h2",code?code+" PDF: ₹"+amount:"Pay Concept Tutor")];
   if(UPI_ID){
-    const a=el("a","Pay with a UPI app","btn video");
+    const a=el("a","Pay with a UPI app","btn go");
     a.href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn=Concept%20Tutor&cu=INR"+(amount?"&am="+amount+"&tn="+code:"");
     items.push(el("p","UPI ID: "+UPI_ID),a);
   }
-  if(PAY_LINK)items.push(link("Open payment page",PAY_LINK,"video"));
-  if(!UPI_ID&&!PAY_LINK)items.push(el("p","Payments are not set up yet."));
-  else if(CONTACT)items.push(el("p","After paying, send your payment screenshot and course code to get the PDF."),link("Send screenshot",CONTACT,""));
+  if(PAY_LINK)items.push(link("Open payment page",PAY_LINK,"go"));
+  const qr=el("img","");qr.src="qr.png";qr.alt="UPI QR code";qr.style.cssText="display:block;width:220px;max-width:100%;margin:12px auto";
+  const note=el("p",amount?"Scan with any UPI app and enter ₹"+amount+".":"Scan with any UPI app to pay.");
+  qr.onerror=()=>{qr.remove();if(UPI_ID||PAY_LINK)note.remove();else note.textContent="Payments are not set up yet."};
+  items.push(qr,note);
+  if(CONTACT)items.push(el("p","After paying, send your payment screenshot and course code to get the PDF."),link("Send screenshot",CONTACT,""));
   const close=el("button","Close");close.onclick=()=>$("pay").close();
   $("pay").replaceChildren(...items,el("p",""),close);$("pay").showModal();
 }
-fetch("https://api.github.com/repos/concepttutor/ignoucourses/contents/pdfs")
-  .then(r=>r.ok?r.json():[])
-  .then(list=>{list.forEach(f=>files[key(f.name)]="pdfs/"+encodeURIComponent(f.name));show()})
-  .catch(()=>{});
+function setTab(t){tab=t;history.replaceState(null,"","#"+t);show()}
 function show(){
+  $("t-videos").setAttribute("aria-selected",tab=="videos");$("t-pdf").setAttribute("aria-selected",tab=="pdf");
   const q=$("q").value.toLowerCase().replace(/[\s-]/g,"");
-  const hits=rows.filter(r=>(tab=="All"||r[0]==tab)&&(r[1]+r[2]).toLowerCase().replace(/[\s-]/g,"").includes(q));
-  $("list").replaceChildren(...hits.map(([p,code,name,video,pdf])=>{
-    const li=el("li",""), info=el("div",""), act=el("div","","act");
-    info.append(el("b",code),el("span",name+" "),el("small","("+p+")"));
-    act.append(link("Watch videos",video||"https://www.youtube.com/@nagrik_news/search?query="+code,"video"),
-      ...(pdf=="-"?[]:[pdfButton(code,pdf)]));
-    li.append(info,act);return li;
+  const hits=rows.filter(r=>(prog=="All"||r[0]==prog)&&(tab=="videos"||r[4]!="-")&&(r[1]+r[2]).toLowerCase().replace(/[\s-]/g,"").includes(q));
+  $("list").replaceChildren(...hits.map(([p,code,name,video,pdf,ebook])=>{
+    const li=el("li","","card"), act=el("div","","act");
+    if(tab=="videos")act.append(link("▶ Watch videos",video||"https://www.youtube.com/@nagrik_news/search?query="+code,"go"));
+    else act.append(pdfButton(code,pdf),ebook?link("📖 Read eBook",ebook,""):el("span","eBook soon","btn off"));
+    li.append(el("div",p,"tag"),el("h3",code),el("p",name),act);return li;
   }));
-  if(!hits.length)$("list").append(el("li","No course found. Check the code, or ask for it on Telegram."));
+  if(!hits.length)$("list").append(el("li","No course found. Check the code, or ask for it on Telegram.","card"));
 }
+function init(){
+$("stats").append(el("b","🎬 "+rows.filter(r=>r[4]=="-").length+" playlists"),el("b","📚 "+rows.filter(r=>r[4]!="-").length+" courses"));
 ["All",...new Set(rows.map(r=>r[0]))].forEach(name=>{
-  const b=el("button",name);b.setAttribute("aria-pressed",name==tab);
-  b.onclick=()=>{tab=name;[...$("tabs").children].forEach(c=>c.setAttribute("aria-pressed",c==b));show()};
-  $("tabs").append(b);
+  const b=el("button",name);b.setAttribute("aria-pressed",name==prog);
+  b.onclick=()=>{prog=name;[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c==b));show()};
+  $("chips").append(b);
 });
+}
 $("q").oninput=show;
-show();
+fetch("https://api.github.com/repos/concepttutor/ignoucourses/contents/pdfs")
+  .then(r=>r.ok?r.json():[]).then(list=>{list.forEach(f=>files[key(f.name)]="pdfs/"+encodeURIComponent(f.name));show()}).catch(()=>{});
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{UPI_ID=d.upi||"";PAY_LINK=d.payLink||"";CONTACT=d.contact||"";rows=parse(d.courses);init();show()})
+  .catch(()=>$("list").append(el("li","Could not load courses. Please refresh the page.","card")));
 </script>
 </body>
 </html>

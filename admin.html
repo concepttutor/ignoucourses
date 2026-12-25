@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept Tutor | Owner panel</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5fb;--card:#fff;--ink:#17204d;--line:#dfe3f2;--mark:#ffc933}
+@media(prefers-color-scheme:dark){:root{--bg:#10142e;--card:#1a2046;--ink:#eef0fb;--line:#303864}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+h1,h2{margin:0 0 8px}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:260px;font:13px/1.4 monospace}
+button{padding:10px 16px;font:600 1rem system-ui;border:0;border-radius:8px;background:var(--mark);color:#17204d;cursor:pointer}
+#msg{position:sticky;top:0;padding:10px;border-radius:8px;background:var(--card);border:2px solid var(--mark);display:none}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<h1>Owner panel</h1>
+<div id="msg" role="status"></div>
+
+<section id="login">
+<h2>Sign in</h2>
+<p>Paste your GitHub access token. It is your password for this panel and stays only in this browser.</p>
+<input id="tok" type="password" placeholder="GitHub access token" autocomplete="off">
+<button onclick="login()">Sign in</button>
+<p><small>Use this only on your own phone or computer. <a href="index.html">Back to website</a></small></p>
+</section>
+
+<div id="app" hidden>
+<p><button onclick="logout()">Sign out</button></p>
+
+<section>
+<h2>1. Upload a PDF</h2>
+<p><small>Name the file by course code, such as MMPC-012.pdf, and the website shows it automatically. Don't upload paid PDFs: everything here is public.</small></p>
+<input id="pf" type="file" accept="application/pdf">
+<input id="pn" placeholder="File name, e.g. MMPC-012.pdf">
+<button onclick="uploadPdf()">Upload PDF</button>
+</section>
+
+<section>
+<h2>2. Add or change an eBook link</h2>
+<select id="cs"></select>
+<input id="eb" placeholder="Google Play Books link">
+<button onclick="saveEbook()">Save eBook link</button>
+</section>
+
+<section>
+<h2>3. Payment and contact</h2>
+<input id="upi" placeholder="UPI ID (optional, enables the Pay with UPI app button)">
+<input id="pl" placeholder="Payment page link (optional)">
+<input id="ct" placeholder="Contact link, e.g. https://t.me/concepttutor">
+<button onclick="saveData()">Save settings</button>
+</section>
+
+<section>
+<h2>4. All courses and links</h2>
+<p><small>One line per course: Programme | Code | Name | Video link | PDF link | eBook link. Put a price like Rs49 as the PDF link for a paid PDF, and - to hide a row from the PDF tab.</small></p>
+<textarea id="co" spellcheck="false"></textarea>
+<button onclick="saveData()">Save all courses</button>
+</section>
+</div>
+</main>
+
+<script>
+const REPO = "concepttutor/ignoucourses", API = "https://api.github.com/repos/" + REPO + "/contents/";
+let token = localStorage.getItem("ct_token") || "", data = {};
+const $ = id => document.getElementById(id);
+const say = t => { $("msg").textContent = t; $("msg").style.display = "block" };
+const dec = b => decodeURIComponent(escape(atob(b.replace(/\n/g, ""))));
+const enc = s => btoa(unescape(encodeURIComponent(s)));
+
+async function gh(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
+  if (!r.ok && r.status != 404) throw new Error("GitHub said " + r.status + ". Check that your token is valid and has Contents: Read and write.");
+  return r;
+}
+async function put(path, b64, msg) {
+  const g = await gh(path);
+  const sha = g.ok ? (await g.json()).sha : undefined;
+  await gh(path, { method: "PUT", body: JSON.stringify({ message: msg, content: b64, sha, branch: "main" }) });
+}
+async function login() {
+  token = $("tok").value.trim() || token;
+  try { await load(); localStorage.setItem("ct_token", token); $("login").hidden = true; $("app").hidden = false; say("Signed in.") }
+  catch (e) { say(e.message) }
+}
+function logout() { localStorage.removeItem("ct_token"); location.reload() }
+async function load() {
+  const r = await gh("data.json");
+  if (!r.ok) throw new Error("data.json was not found in your repository. Upload it first.");
+  data = JSON.parse(dec((await r.json()).content));
+  $("upi").value = data.upi || ""; $("pl").value = data.payLink || ""; $("ct").value = data.contact || ""; $("co").value = data.courses;
+  fillSelect();
+}
+function fillSelect() {
+  $("cs").replaceChildren(...$("co").value.trim().split("\n").map(l => l.split("|")).filter(p => p[4] != "-" && p[1])
+    .map(p => { const o = document.createElement("option"); o.value = p[1]; o.textContent = p[1] + " " + p[2]; return o }));
+}
+async function saveData() {
+  data = { upi: $("upi").value.trim(), payLink: $("pl").value.trim(), contact: $("ct").value.trim(), courses: $("co").value.trim() };
+  try { await put("data.json", enc(JSON.stringify(data, null, 1)), "Update site data"); fillSelect(); say("Saved. The website updates in 1 to 2 minutes.") }
+  catch (e) { say(e.message) }
+}
+function saveEbook() {
+  const code = $("cs").value, link = $("eb").value.trim();
+  if (!link) return say("Paste the eBook link first.");
+  $("co").value = $("co").value.split("\n").map(l => {
+    const p = l.split("|"); if (p[1] != code) return l;
+    while (p.length < 6) p.push(""); p[5] = link; return p.join("|");
+  }).join("\n");
+  saveData();
+}
+$("pf").onchange = () => { if ($("pf").files[0]) $("pn").value = $("pf").files[0].name };
+async function uploadPdf() {
+  const f = $("pf").files[0]; let name = $("pn").value.trim().replace(/[^\w.\- ]/g, "");
+  if (!f) return say("Choose a PDF first.");
+  if (!/\.pdf$/i.test(name)) name += ".pdf";
+  say("Uploading...");
+  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.readAsDataURL(f) });
+  try { await put("pdfs/" + name, b64, "Add PDF " + name); say("Uploaded " + name + ". It appears on the website in 1 to 2 minutes.") }
+  catch (e) { say(e.message) }
+}
+if (token) login();
+</script>
+</body>
+</html>
